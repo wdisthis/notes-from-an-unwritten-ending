@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cc0qxxxxxxxxx"]
+[gd_scene format=3 uid="uid://cc0qxxxxxxxxx"]
 
-[ext_resource type="Script" path="res://scripts/MainScreen.gd" id="1_xxxxx"]
+[ext_resource type="Script" uid="uid://b4wbvq0xgi51i" path="res://scripts/MainScreen.gd" id="1_xxxxx"]
 
-[node name="MainScreen" type="Control"]
+[node name="MainScreen" type="Control" unique_id=369045797]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +11,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xxxxx")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=457236990]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.05, 0.05, 1.0)
+color = Color(0.05, 0.05, 0.05, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1917867089]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,26 +32,26 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2090003034]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="LeftPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+[node name="LeftPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1358683398]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/LeftPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/LeftPanel" unique_id=524402740]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer" unique_id=425680213]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="LocationLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="LocationLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=405469218]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.9, 0.9, 0.9, 1)
 bbcode_enabled = true
@@ -59,7 +59,7 @@ text = "Location: Unknown"
 fit_content = true
 autowrap_mode = 2
 
-[node name="CharactersLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="CharactersLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=452655600]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.7, 0.7, 0.7, 1)
 bbcode_enabled = true
@@ -67,55 +67,55 @@ text = "Characters: None"
 fit_content = true
 autowrap_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=879080543]
 layout_mode = 2
 
-[node name="StatsLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="StatsLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1016472075]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "STATS"
 
-[node name="StatsContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="StatsContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=681538187]
 layout_mode = 2
 
-[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=437557432]
 layout_mode = 2
 
-[node name="InventoryLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="InventoryLabel" type="Label" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1022528170]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "INVENTORY"
 
-[node name="InventoryContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer"]
+[node name="InventoryContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=653750040]
 layout_mode = 2
 
-[node name="RightPanel" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+[node name="RightPanel" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1404293614]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="NarrativeScroll" type="ScrollContainer" parent="MarginContainer/HBoxContainer/RightPanel"]
+[node name="NarrativeScroll" type="ScrollContainer" parent="MarginContainer/HBoxContainer/RightPanel" unique_id=755263282]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="NarrativeContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/NarrativeScroll"]
+[node name="NarrativeContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/NarrativeScroll" unique_id=1584849161]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="ChoicesPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer/RightPanel"]
-layout_mode = 2
+[node name="ChoicesPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer/RightPanel" unique_id=211628952]
 custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightPanel/ChoicesPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightPanel/ChoicesPanel" unique_id=1863309616]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="ChoicesContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/ChoicesPanel/MarginContainer"]
+[node name="ChoicesContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/ChoicesPanel/MarginContainer" unique_id=1775605359]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1

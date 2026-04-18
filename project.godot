@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Notes from Unwritten Ending"
+config/name="Notes from an Unwritten Ending"
 run/main_scene="res://scenes/MainScreen.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"

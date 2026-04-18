@@ -12,6 +12,7 @@ func load_node(node_id: String) -> void:
 		return
 		
 	current_node_id = node_id
+	GameState.current_node = node_id
 	var node = story_data[node_id]
 	
 	# Process any immediate effects of entering this node
@@ -68,3 +69,5 @@ func _apply_effect(effect: Dictionary) -> void:
 			GameState.modify_stat(effect["stat"], effect["value"])
 		"discover_character":
 			GameState.set_character_known(effect["character"])
+		"complete_chapter":
+			GameState.complete_chapter(effect["name"])

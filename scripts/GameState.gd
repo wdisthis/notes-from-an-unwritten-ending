@@ -1,15 +1,20 @@
 extends Node
 
-signal stats_changed
+signal stats_changed(stat_name, amount)
 signal inventory_changed
 signal flag_changed
+signal chapter_completed(chapter_name)
 
 var stats: Dictionary = {
 	"STR": 10,
 	"DEX": 10,
 	"INT": 10,
-	"CHA": 12 # High enough for diplomacy option
+	"CHA": 12
 }
+
+var last_stat_changes: Dictionary = {}
+var completed_chapters: Array = []
+var current_node: String = "start"
 
 # Player starts with some gold for testing
 var inventory: Array = ["Kantung Emas"]
@@ -59,4 +64,51 @@ func remove_item(item_id: String) -> void:
 func modify_stat(stat_name: String, amount: int) -> void:
 	if stats.has(stat_name):
 		stats[stat_name] += amount
-		stats_changed.emit()
+		last_stat_changes[stat_name] = amount
+		stats_changed.emit(stat_name, amount)
+
+func complete_chapter(chapter_name: String):
+	if not completed_chapters.has(chapter_name):
+		completed_chapters.append(chapter_name)
+		chapter_completed.emit(chapter_name)
+		save_game()
+
+func save_game():
+	var save_data = {
+		"stats": stats,
+		"inventory": inventory,
+		"flags": flags,
+		"completed_chapters": completed_chapters,
+		"current_node": current_node,
+		"characters_known": {}
+	}
+	for id in characters:
+		save_data["characters_known"][id] = characters[id]["known"]
+		
+	var file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	if file:
+		file.store_var(save_data)
+
+func load_game():
+	if not FileAccess.file_exists("user://savegame.save"):
+		return false
+		
+	var file = FileAccess.open("user://savegame.save", FileAccess.READ)
+	if not file:
+		return false
+		
+	var save_data = file.get_var()
+	
+	stats = save_data["stats"]
+	inventory = save_data["inventory"]
+	flags = save_data["flags"]
+	completed_chapters = save_data["completed_chapters"]
+	current_node = save_data["current_node"]
+	
+	for id in save_data["characters_known"]:
+		if characters.has(id):
+			characters[id]["known"] = save_data["characters_known"][id]
+			
+	stats_changed.emit("", 0)
+	inventory_changed.emit()
+	return true
